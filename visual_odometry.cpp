@@ -6,6 +6,12 @@
 using namespace cv;
 using namespace std;
 
+Mat trajectory = Mat::zeros(600,600,CV_8UC3);
+Point2f camera_position(300,300);
+Point 2f previous_position = camera_position;
+
+float scale = 50.0;
+
 void estimatePose(string imagePath1, string imagePath2){
 
     Mat img1=imread(imagePath1);
@@ -67,14 +73,23 @@ void estimatePose(string imagePath1, string imagePath2){
     Mat K = (Mat_<double>(3,3)<<800,0,img1.cols/2,0,800,img1.rows/2,0,0,1);
 
     // Find Essential Matrix
-    Mat E = findEssentialMat(points1,points2,K);
+    Mat E = findEssentialMat(points1,point2,K,RANSAC,0.999,1.0);
 
     Mat R, t;
 
     recoverPose(E,points1,points2,K,R,t);
 
+    camera_position.x+=t.at<double>(0)*scale;
+    camera_position.y+=t.at<double>(2)*scale;
+
+    line(trajectory,previous_position,camera_position,Scalar(255,0,0),2);
+    previous_position=camera_position;
+
     cout<<"\nRotation Matrix (R):\n"<<R<<endl;
     cout<<"\nTranslation Vector (t):\n"<<t<<endl;
+
+    circle(trajectory,camera_position,2,Scalar(0,255,0),-1);
+    imshow("Trajectory",trajectory);
 
     Mat matchedImage;
 
