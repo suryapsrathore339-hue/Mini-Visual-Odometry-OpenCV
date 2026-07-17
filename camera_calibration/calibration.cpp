@@ -18,6 +18,13 @@ int main(){
     bool found=findChessboardCorners(image,patternSize,corners);
 
     if(found){
+        Mat gray;
+        cvtColor(image,gray,COLOR_BGR2GRAY);
+
+        cornerSubPix(gray,corners,Size(11,11),Size(-1,-1),TermCriteria(TermCriteria::EPS + TermCriteria::COUNT,30,0.001));
+    }
+
+    if(found){
         drawChessboardCorners(image,patternSize,corners,found);
         cout<<"Chessboard detected!"<<endl;
     }else{
