@@ -58,6 +58,11 @@ int main(){
     cout<<"Reprojection Error: "<<error<<endl;
     cout<<"Camera Matrix:\n"<<cameraMatrix<<endl;
     cout<<"Distortion Coefficients:\n"<<distCoeffs<<endl;
+    Mat undistortedImage;
+    undistort(image,undistortedImage,cameraMatrix,distCoeffs);
+    imwrite("../images/undistorted.png",undistortedImage);
+
+    cout<<"Undistorted Image Saved"<<endl;
 
 
     return 0;
