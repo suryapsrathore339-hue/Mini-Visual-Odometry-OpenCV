@@ -64,6 +64,34 @@ int main(){
 
     cout<<"Undistorted Image Saved"<<endl;
 
+    Mat P1,P2;
+
+    Mat I=Mat::eye(3,3,CV_64F);
+    Mat zero=Mat::zeros(3,1,CV_64F);
+
+    hconcat(I,zero,P1);
+
+    Mat R=Mat::eye(3,3,CV_64F);
+    Mat t=(Mat_<double>(3,1)<<1,0,0);
+
+    hconcat(I,zero,P2);
+
+    P1=cameraMatrix*P1;
+    P2=cameraMatrix*P2;
+
+    vector<Point2f> points1;
+    vector<Point2f> points2;
+
+    points1.push_back(corners[0]);
+    points2.push_back(Point2f(corners[0].x+10,corners[0].y));
+
+    Mat points4D;
+
+    triangulatePoints(P1,P2,points1,points2,points4D);
+
+    cout<<"Triangulated 4D Point:\n"<<points4D<<endl;
+    
+
 
     return 0;
 }
