@@ -54,15 +54,23 @@ int main(){
     else{
         cout<<"Chessboard NOT detected!"<<endl;
     }
+
+    // Step 1: Camera Calibration
+
     error=calibrateCamera(objectPoints,imagePoints,image.size(),cameraMatrix,distCoeffs,rvecs,tvecs);
     cout<<"Reprojection Error: "<<error<<endl;
     cout<<"Camera Matrix:\n"<<cameraMatrix<<endl;
     cout<<"Distortion Coefficients:\n"<<distCoeffs<<endl;
+
+    // Step 2: Undistort Image
+
     Mat undistortedImage;
     undistort(image,undistortedImage,cameraMatrix,distCoeffs);
     imwrite("../images/undistorted.png",undistortedImage);
 
     cout<<"Undistorted Image Saved"<<endl;
+
+    // Step 3: Generate Projection Matrices
 
     Mat P1,P2;
 
@@ -85,13 +93,49 @@ int main(){
     points1.push_back(corners[0]);
     points2.push_back(Point2f(corners[0].x+10,corners[0].y));
 
+    // Step 4: Triangulation
+
     Mat points4D;
 
     triangulatePoints(P1,P2,points1,points2,points4D);
 
     cout<<"Triangulated 4D Point:\n"<<points4D<<endl;
-    
 
+    vector<Point3f> mapPoints;
+
+    float w = points4D.at<float>(3,0);
+
+    if(fabs(w)>1e-6){
+        float X=points4D.at<float>(0,0)/w;
+        float Y=points4D.at<float>(1,0)/w;
+        float Z=points4D.at<float>(2,0)/w;
+
+        mapPoints.push_back(Point3f(X,Y,Z));
+        
+    }
+    cout<<"\nMap contains "<<mapPoints.size()<<" points(s)."<<endl;
+
+    // Step 5: Convert 4D to 3D Points
+
+    for(size_t i=0;i<mapPoints.size();i++){
+        cout<<"Point "<<i<<" : "<<mapPoints[i].x<<" "<<mapPoints[i].y<<" "<<mapPoints[i].z<<endl;
+    }
+
+    Mat map=Mat::zeros(600,600,CV_8UC3);
+
+    for(size_t i=0;i<mapPoints.size();i++){
+        int px=300+mapPoints[i].x*50;
+        int py=300-mapPoints[i].z*50;
+
+        circle(map,Point(px,py),4,Scalar(0,255,0),-1);
+
+        cout<<"Point "<<i<<" : "<<mapPoints[i].x<<" "<<mapPoints[i].y<<" "<<mapPoints[i].z<<endl;
+    }
+
+    // Step 6: Visualize Simple Map
+
+    imshow("Simple 3D Map",map);
+    waitKey(0);
 
     return 0;
 }
