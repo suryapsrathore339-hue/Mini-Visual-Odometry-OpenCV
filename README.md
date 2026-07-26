@@ -1,140 +1,112 @@
-# Mini Visual Odometry using OpenCV
+# 🚀 Mini Visual SLAM using OpenCV
 
-A beginner-friendly implementation of a **Visual Odometry pipeline** using OpenCV and C++.
+<p align="center">
 
-This project focuses on understanding how a camera estimates its motion by analyzing visual features from images.
+![C++](https://img.shields.io/badge/C++-17-blue?style=for-the-badge&logo=cplusplus)
+![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green?style=for-the-badge&logo=opencv)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-Linux-orange?style=for-the-badge&logo=ubuntu)
+![Status](https://img.shields.io/badge/Project-Completed-success?style=for-the-badge)
 
-## 📌 Project Overview
+</p>
 
-Visual Odometry is a computer vision technique used to estimate the movement of a camera by analyzing changes between consecutive image frames.
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/32/OpenCV_Logo_with_text_svg_version.svg" width="220">
+</p>
 
-This project implements the fundamental steps of a feature-based visual odometry pipeline:
+<p align="center">
+<b>Mini Visual SLAM implementation using C++ and OpenCV.</b><br>
+Camera Calibration • ORB Features • Visual Odometry • Triangulation • 3D Mapping
+</p>
 
-```
-Image Input
-      ↓
-ORB Feature Detection
-      ↓
-ORB Feature Description
-      ↓
-Feature Matching
-      ↓
-Essential Matrix Estimation
-      ↓
-Camera Pose Recovery
-      ↓
-Motion Estimation
-```
+---
 
-## 🚀 Features Implemented
+# 🌍 What is Visual SLAM?
 
-* Image loading and preprocessing using OpenCV
-* ORB feature detection
-* ORB descriptor extraction
-* Feature matching using BFMatcher
-* Feature match visualization
-* Essential matrix computation
-* Camera pose estimation using `recoverPose()`
-* Basic visual motion estimation
+<p align="center">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Autonomous_robot_navigation.svg" width="650">
+</p>
 
-## 🛠️ Technologies Used
+Visual SLAM (Simultaneous Localization and Mapping) enables a camera-equipped robot to estimate its position while simultaneously building a map of its surroundings.
 
-* C++
-* OpenCV
-* CMake
-* Ubuntu Linux
-* Git & GitHub
+---
 
-## 📂 Project Structure
+# 📌 Visual SLAM Pipeline
 
-```
-Mini-Visual-Odometry-OpenCV/
-│
-├── build/
-│
-├── images/
-│   └── Input images used for testing
-│
-├── output/
-│   └── Generated results and visualizations
-│
-├── image.png
-│   └── Sample project image
-│
-├── first_opencv/
-│   └── Basic OpenCV experiments and image processing
-│
-├── orb_matching/
-│   └── ORB feature detection and feature matching implementation
-│
-├── visual_odometry/
-│   └── Main visual odometry pipeline
-│
-├── CMakeLists.txt
-├── README.md
-├── LICENSE
-└── .gitignore
+```text
+📷 Camera
+      │
+      ▼
+🎯 Camera Calibration
+      │
+      ▼
+🖼 Image Undistortion
+      │
+      ▼
+⭐ ORB Feature Detection
+      │
+      ▼
+🤝 Feature Matching
+      │
+      ▼
+📍 Pose Estimation
+      │
+      ▼
+📐 Triangulation
+      │
+      ▼
+🌍 Sparse 3D Map
 ```
 
-## ⚙️ Installation and Setup
+---
 
-### Install OpenCV
+# 🛠 Technologies
 
-```bash
-sudo apt update
-sudo apt install libopencv-dev
-```
+<p align="center">
 
-### Clone Repository
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="60"/>
 
-```bash
-git clone https://github.com/suryapsrathore339-hue/Mini-Visual-Odometry-OpenCV.git
-```
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" width="60"/>
 
-### Build Project
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cmake/cmake-original.svg" width="60"/>
 
-```bash
-mkdir build
-cd build
-cmake ..
-make
-```
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="60"/>
 
-### Run
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="60"/>
 
-```bash
-./visual_odometry
-```
+</p>
 
-## 📚 Concepts Learned
+---
 
-Through this project, I explored:
+# ✨ Features
 
-* Computer vision fundamentals
-* ORB (Oriented FAST and Rotated BRIEF)
-* Feature extraction and matching
-* Epipolar geometry basics
-* Essential matrix estimation
-* Camera pose recovery
-* Visual odometry pipeline
+- ✅ Camera Calibration
+- ✅ Image Undistortion
+- ✅ ORB Feature Detection
+- ✅ Feature Matching
+- ✅ Essential Matrix
+- ✅ Pose Recovery
+- ✅ Visual Odometry
+- ✅ Triangulation
+- ✅ Sparse 3D Mapping
 
-## 🔮 Future Improvements
+---
 
-* Add real-time webcam input
-* Implement feature tracking
-* Estimate complete camera trajectory
-* Add trajectory visualization
-* Explore stereo visual odometry
-* Study ORB-SLAM architecture
+# 🚀 Future Work
 
-## 👨‍💻 Author
+- Bundle Adjustment
+- Loop Closure
+- Keyframe Selection
+- Real-Time Webcam SLAM
+- ROS2 Integration
+- ORB-SLAM2 / ORB-SLAM3
+
+---
+
+# 👨‍💻 Author
 
 **Surya Pratap Singh Rathore**
 
-B.Tech Student | AI/ML & Robotics Enthusiast
+B.Tech – Smart Manufacturing  
+IIITDM Jabalpur
 
-GitHub:
-https://github.com/suryapsrathore339-hue
-
-```
-```
+Interested in Robotics • Computer Vision • AI/ML • Autonomous Systems
